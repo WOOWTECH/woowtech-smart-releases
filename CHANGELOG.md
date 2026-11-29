@@ -2,6 +2,68 @@
 
 woowtech smart desktop releases. The app's What's new sheet reads this file; each release gets a `## <version> - <date>` heading.
 
+## 0.18.1 - 2026-11-29
+
+這一版跟上 Paseo 0.18.1（上一版是 Paseo 0.8 加上部分修正），新增用量與額度、任務看板、在對話和檔案裡搜尋、外掛庫等功能，也第一次提供 Linux 版。升級會保留你的主機、設定和資料。This release moves to Paseo 0.18.1 (the previous release was Paseo 0.8 with selected fixes). It adds usage and quotas, a Tasks board, search in chat and files, a plugin gallery and more, and it is the first release for Linux. Upgrading keeps your hosts, settings and data.
+
+### 新功能 / New
+
+- 用量：側邊欄顯示每個帳號的用量、額度和使用速度預估（Claude、Codex 等），預設開啟，可以在主機設定關閉。它會讀取主機上已登入的帳號，向各家服務查詢額度。
+  Usage: the sidebar shows each account's usage, quota and pace forecast (Claude, Codex and others). It is on by default and can be turned off in the host settings. It reads the provider logins stored on the host and asks each provider for its quota.
+- 任務看板（Tasks）：所有 agent 集中在同一個看板上，電腦、手機、平板都看得到。由內建的 Better Paseo 外掛（MIT 授權）提供。
+  Tasks board: every agent on one board, on your computer, phone and tablet. It comes from the built-in Better Paseo plugin (MIT license).
+- 搜尋：在對話、檔案和終端機裡按 Cmd／Ctrl＋F 搜尋。
+  Find: press Cmd/Ctrl+F to search in chat, files and terminals.
+- 外掛庫：在 App 裡瀏覽和安裝外掛。
+  Plugin gallery: browse and install plugins in the app.
+- 更多 agent：新增 Antigravity、Muse Code、fx 和 Hoplite，也能在 App 裡更新各家的 CLI。
+  More agents: Antigravity, Muse Code, fx and Hoplite, and you can update each provider's CLI from the app.
+- 背景工作：看得到 agent 在背景執行的工作和定時喚醒，也能停止它們。
+  Background work: you can see an agent's background tasks and heartbeats, and stop them.
+- 工作區：可以從現有的 worktree、分支或 PR 開始；封存可以復原，也能一次封存多個。
+  Workspaces: start from an existing worktree, branch or PR; undo an archive, or archive several at once.
+- 對話：收合已完成的回合；選擇用 Enter 或 Cmd／Ctrl＋Enter 送出；顯示每個回合和整段對話的時間、token 與費用。
+  Chat: collapse finished turns; choose Enter or Cmd/Ctrl+Enter to send; see the time, tokens and cost of each turn and of the whole session.
+- 終端機：daemon 重新啟動後，終端機會繼續執行並保留捲動紀錄；也可以貼上圖片。
+  Terminals keep running, with their scrollback, when the daemon restarts, and you can paste images into them.
+- 變更：新增「所有變更」檢視，可以選比較基準，也能把對 diff 的意見直接交給 agent。
+  Changes: an All changes view, a choice of base, and feedback on a diff sent straight to the agent.
+- 通知：每台裝置可以分別設定每一種事件要不要通知，五種事件預設都開啟。
+  Notifications: each device chooses which events notify it; all five events are on by default.
+- 遠端：agent 可以在已連線的其他主機上工作，也可以開啟 Tailscale。
+  Remote work: agents can work on connected hosts, and Tailscale can be switched on.
+- 桌面版的更新方式可以選自動更新、只通知或不更新。
+  The desktop app's updates can be automatic, notify only, or off.
+- Linux 版：x64 的 deb、rpm、AppImage 和 tar.gz。
+  Linux: deb, rpm, AppImage and tar.gz for x64.
+
+### 變更 / Changes
+
+- 設定分成「裝置」和「主機」兩部分；終端機、瀏覽器、編輯器和檔案的設定移到「對話與面板」頁，另外新增「通知」頁。
+  Settings are split into Device and Host; Terminal, Browser, Editor and Files moved to the Chat & panes page, and there is a new Notifications page.
+- AI 回覆下方的「檢舉」按鈕已經拿掉。
+  The Report button under AI replies is gone.
+- 指令列：`woowtech-smart plugin add owner/repo` 改成從外掛庫安裝（直接從 GitHub 安裝請用 `github:owner/repo`）；`--background` 改名為 `--no-wait`。
+  CLI: `woowtech-smart plugin add owner/repo` now installs from the plugin registry (use `github:owner/repo` to install from GitHub), and `--background` is now `--no-wait`.
+
+### 升級須知 / Upgrading
+
+- 升級會保留主機身分、金鑰、設定和已儲存的主機（已在簽章的 Mac 版和 Windows 版實測）。
+  Upgrading keeps the host identity, keys, settings and saved hosts (tested with the signed Mac and Windows apps).
+- 升級後第一次打開，可能會先出現設定導覽。
+  The setup guide may appear the first time you open the app after upgrading.
+- 如果之後可能要退回舊版，升級前先備份 `~/.woowtech-smart/config.json`。
+  If you may want to go back to an older version later, back up `~/.woowtech-smart/config.json` before upgrading.
+
+### 系統需求 / Requirements
+
+- macOS 13 以上，Apple 晶片或 Intel。
+  macOS 13 or later, Apple silicon or Intel.
+- Windows 10 或 11，64 位元（x64）。
+  Windows 10 or 11, 64-bit (x64).
+- Linux x64：Debian／Ubuntu 用 .deb，Fedora 等使用 rpm 的發行版用 .rpm，也可以用 AppImage 或 tar.gz。Ubuntu 24.04 執行 AppImage 前要先安裝 `libfuse2t64`。
+  Linux x64: .deb for Debian and Ubuntu, .rpm for Fedora and other rpm-based distributions, or the AppImage or tar.gz. On Ubuntu 24.04, install `libfuse2t64` before running the AppImage.
+
 ## 0.10.2 - 2026-11-25
 
 這一版讓 agent 出錯時一定通知得到你，並把 Windows 和 Mac 的安裝變簡單。This release makes sure you hear about an agent that stops with an error, and makes installing on Windows and Mac simpler.
